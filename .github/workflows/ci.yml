@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Regenerate contracts
+        run: node generate-ts.js
+
+      # Drift gate: the committed index.ts must match what generate-ts.js
+      # would produce right now. If a developer hand-edits index.ts or
+      # forgets to regenerate after a .proto change, CI fails.
+      - name: Verify contracts drift
+        run: git diff --exit-code index.ts

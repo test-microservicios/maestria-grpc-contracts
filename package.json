@@ -1,0 +1,29 @@
+{
+  "name": "maestria-grpc-contracts",
+  "version": "1.0.0",
+  "description": "Central source of truth for gRPC .proto contracts and the generated TypeScript interfaces consumed by every maestria-* service.",
+  "main": "index.ts",
+  "scripts": {
+    "generate": "node generate-ts.js",
+    "test": "jest --passWithNoTests",
+    "lint": "echo 'lint: no source files in this repo' && exit 0",
+    "build": "node generate-ts.js",
+    "ci:diff": "node generate-ts.js && git diff --exit-code index.ts"
+  },
+  "keywords": [
+    "grpc",
+    "protobuf",
+    "contracts"
+  ],
+  "author": "Pryectomaestria1",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.4.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "<rootDir>/test/**/*.test.js"
+    ]
+  }
+}
