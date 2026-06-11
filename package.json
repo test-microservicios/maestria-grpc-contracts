@@ -15,7 +15,7 @@
     "protobuf",
     "contracts"
   ],
-  "author": "Pryectomaestria1",
+  "author": "test-microservicios",
   "license": "ISC",
   "devDependencies": {
     "jest": "^30.4.2"
